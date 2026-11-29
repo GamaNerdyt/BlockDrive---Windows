@@ -1,0 +1,83 @@
+{
+  "name": "blockdrive",
+  "version": "1.3.1",
+  "description": "Frontend multiplataform for games HTML5/TurboWarp",
+  "main": "main.js",
+  "author": "BlockDrive",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --check main.js && node --check preload.js && node --check game-preload.js && node --check renderer.js",
+    "dist": "electron-builder --linux deb",
+    "dist:win": "electron-builder --win nsis portable",
+    "release:check": "node scripts/check-release-version.js"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.blockdrive.launcher",
+    "productName": "BlockDrive",
+    "artifactName": "BlockDrive-${version}-${arch}.${ext}",
+    "files": [
+      "main.js",
+      "preload.js",
+      "game-preload.js",
+      "index.html",
+      "style.css",
+      "renderer.js",
+      "assets/**/*",
+      "scripts/**/*"
+    ],
+    "linux": {
+      "target": [
+        "deb"
+      ],
+      "category": "Game",
+      "executableName": "blockdrive"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "BlockDrive-${version}-${arch}.${ext}",
+      "forceCodeSigning": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "BlockDrive"
+    },
+    "portable": {
+      "artifactName": "BlockDrive-${version}-portable.${ext}"
+    },
+    "extraResources": [
+      {
+        "from": "games",
+        "to": "games",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ]
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  }
+}

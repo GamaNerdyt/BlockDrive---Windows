@@ -1,0 +1,31 @@
+# Dependencies and build output
+node_modules/
+dist/
+release/
+.out/
+*.log
+npm-debug.log*
+
+# Local environment / credentials
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.pem
+*.key
+cert_encoded.txt
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# User game library: keep only the instructions in source control
+/games/*
+!/games/README.txt
+
+# Local test artifacts
+coverage/
