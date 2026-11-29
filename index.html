@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BlockDrive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loading-mark">B</div>
+    <div class="loading-title">BLOCK<span>DRIVE</span></div>
+    <div class="loading-subtitle">LOADING LIBRARY</div>
+    <div class="loading-bar"><span></span></div>
+  </div>
+
+  <div id="app" class="app-shell menu-enter">
+    <header class="topbar">
+      <div class="brand" aria-label="BlockDrive">BLOCK<span>DRIVE</span></div>
+      <div class="top-actions">
+        <span id="controllerStatus">CONTROLLER: NOT CONNECTED</span>
+        <span id="thermalStatus">CPU: -- °C</span>
+        <button id="refreshBtn" class="icon-btn" title="Atualizar jogos" aria-label="Atualizar jogos">↻</button>
+      </div>
+    </header>
+
+    <main class="launcher-main">
+      <section class="hero">
+        <div class="eyebrow">YOUR CONTENT</div>
+        <h1>CHOOSE YOUR GAME</h1>
+        <div id="gameCount" class="game-count">0 GAMES</div>
+      </section>
+
+      <section id="gameGrid" class="game-strip" aria-label="Biblioteca de jogos"></section>
+
+      <section id="empty" class="empty">
+        <div class="empty-icon">▣</div>
+        <h2>NONE GAME FOUND</h2>
+        <p>Use <b>IMPORT GAME</b> to add an game in HTML5/TurboWarp.<br>
+        The main location for upload games is <code>%USERPROFILE%\BlockDrive\games</code>.</p>
+        <button id="emptyRefresh" class="primary-btn">UPDATE LIBRARY</button>
+      </section>
+    </main>
+
+    <footer class="bottom-dock">
+      <div class="dock-hints">
+        <span>◀ ▶ NAVEGATE</span>
+        <span>A OPEN</span>
+        <span>Y FAVORITE</span>
+        <span>↑ BOTTOM MENU</span><span>START CONFIG</span>
+      </div>
+      <div class="dock-actions">
+        <button id="shutdownMainBtn" class="dock-btn dock-power" title="Desligar computador">
+          <span class="dock-icon">⏻</span><span>SHUTDOWN</span>
+        </button>
+        <button id="filesMainBtn" class="dock-btn dock-files" title="Explorador de arquivos">
+          <span class="dock-icon">▤</span><span>FILES</span>
+        </button>
+        <button id="settingsBtn" class="dock-btn" title="Configurações">
+          <span class="dock-icon">⚙</span><span>CONFIGURATIONS</span>
+        </button>
+        <button id="prepareGameBtn" class="dock-btn dock-import" title="Importar jogo HTML">
+          <span class="dock-icon">＋</span><span>IMPORT GAME1</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <div id="menuTransition" class="menu-transition hidden" aria-hidden="true">
+    <div class="transition-mark">B</div>
+    <div class="transition-brand">BLOCK<span>DRIVE</span></div>
+    <div class="transition-caption">ABRINDO JOGO</div>
+  </div>
+
+  <div id="settingsOverlay" class="overlay hidden">
+    <div class="settings-panel">
+      <div class="settings-header">
+        <h2>CONFIGURAÇÕES</h2>
+        <button id="closeSettings" class="icon-btn">×</button>
+      </div>
+
+      <label class="setting-row">
+        <span>Music theme</span>
+        <input id="musicToggle" type="checkbox" checked>
+      </label>
+
+      <label class="setting-row">
+        <span>SFX</span>
+        <input id="sfxToggle" type="checkbox" checked>
+      </label>
+
+      <label class="setting-row">
+        <span>audio volume</span>
+        <input id="volumeSlider" type="range" min="0" max="100" value="55">
+      </label>
+
+      <label class="setting-row">
+        <span>FPS in GAMES (modo econômico)</span>
+        <select id="gameFpsSelect" class="setting-select">
+          <option value="30">30 FPS — low usage</option>
+          <option value="45">45 FPS — equilibrated</option>
+          <option value="60">60 FPS — max power</option>
+        </select>
+      </label>
+
+      <label class="setting-row">
+        <span>Automatic Thermal Control (comming soo)</span>
+        <input id="thermalControlToggle" type="checkbox" checked>
+      </label>
+
+      <label class="setting-row">
+        <span>Fullscreen</span>
+        <input id="fullscreenToggle" type="checkbox" checked>
+      </label>
+
+      <label class="setting-row">
+        <span>Start with Windows</span>
+        <input id="autostartToggle" type="checkbox" checked>
+      </label>
+
+      <label class="setting-row hotkey-row">
+        <span>Hotkey + START</span>
+        <input id="exitHotkey" class="hotkey-input" type="text" value="F12" readonly aria-label="Tecla de saída">
+      </label>
+
+      <div class="settings-help">
+        <b>Controls</b>
+        <p>D-pad/analog stick: navigate · A: open/select · Y: favorite · START: open settings · SELECT: close/back</p>
+        <p>In the main menu: ↑ highlights the bottom bar; ←/→ selects POWER OFF, FILES, SETTINGS, or IMPORT GAME; A activates the selected option.</p>
+        <p>The FPS limit reduces the rendering load. With thermal control enabled, BlockDrive automatically lowers to 45/30 FPS when the CPU heats up. Below 72 °C, it restores the chosen FPS.</p>
+        <p>If the temperature remains at <b>95 °C or higher for about 6 seconds</b>, the game is automatically closed as a protective measure.</p>
+        <p>During a game: <b>START + SELECT</b> returns to BlockDrive. In the menu, <b>START</b> opens settings; <b>SELECT</b> closes the panel or goes back from the management screen.</p>
+        <p>Alternative to exit the game: hold the key configured above + <b>START</b>. Returning from the game ignores buttons that are still held down to prevent accidental actions.</p>
+      </div>
+
+      <button id="prepareGameSettingsBtn" class="primary-btn">IMPORTAR / PREPARAR JOGO HTML</button>
+      <button id="manageGamesBtn" class="primary-btn secondary-action">GERENCIAR / REMOVER JOGOS</button>
+
+      <div class="system-actions-title">SYSTEM</div>
+      <div class="system-actions">
+        <button id="quitBtn" class="danger-btn">EXIT OF BLOCKDRIVE</button>
+        <button id="restartBtn" class="system-btn">REBOOT</button>
+        <button id="shutdownBtn" class="system-btn danger-alt">DESLIGAR</button>
+      </div>
+      <div class="settings-help system-confirm-help">DOUBLE-CHECK FOR SHUTDOWN, REBOOT AND EXIT.</div>
+    </div>
+  </div>
+
+
+
+  <div id="manageGamesOverlay" class="overlay hidden" aria-modal="true" role="dialog" aria-labelledby="manageGamesTitle">
+    <div class="manage-panel">
+      <div class="settings-header">
+        <h2 id="manageGamesTitle">MANAGE GAMES</h2>
+        <button id="closeManageGames" class="icon-btn" aria-label="Voltar às configurações">×</button>
+      </div>
+      <p class="manager-description">Select to delete the game. Them will not come back.</p>
+      <div id="managedGamesList" class="managed-games-list" aria-label="Jogos instalados na biblioteca principal"></div>
+      <div id="managedGamesEmpty" class="managed-games-empty hidden">Nenhum jogo instalado na pasta principal.</div>
+      <button id="deleteSelectedGameBtn" class="danger-btn manager-delete" disabled>REMOVE SELECTED GAME</button>
+      <p class="manager-footnote">The main foulder is: <code>%USERPROFILE%\BlockDrive\games</code>. Game in USB drives, CD and DVD, can't be deleted in this page.</p>
+    </div>
+  </div>
+
+
+  <div id="filesOverlay" class="overlay hidden" aria-modal="true" role="dialog" aria-labelledby="filesTitle">
+    <section class="files-panel">
+      <header class="files-header">
+        <div>
+          <div class="files-kicker">FUNCTIONS OF THE SYSTEM</div>
+          <h2 id="filesTitle">BLOCKDRIVE FILES</h2>
+        </div>
+        <button id="closeFiles" class="icon-btn" aria-label="Fechar explorador">×</button>
+      </header>
+      <div class="files-toolbar">
+        <button id="filesRootsBtn" class="files-tool-btn">DRIVES</button>
+        <button id="filesUpBtn" class="files-tool-btn">← BACK</button>
+        <div id="filesPath" class="files-path">MY PC</div>
+        <button id="filesRefreshBtn" class="files-tool-btn">↻ REFRESH</button>
+      </div>
+      <div class="files-content">
+        <aside class="files-sidebar">
+          <div class="files-section-label">FAST ACESS</div>
+          <div id="filesPlaces" class="files-places"></div>
+          <div class="files-section-label drives-label">DRIVES</div>
+          <div id="filesDrives" class="files-drives"></div>
+        </aside>
+        <main class="files-list-area">
+          <div id="filesListTitle" class="files-list-title">USABLE DRIVES</div>
+          <div id="filesEntries" class="files-entries" role="listbox" aria-label="Arquivos e pastas"></div>
+          <div id="filesEmpty" class="files-empty hidden">This foulder is emply or have incompatible files</div>
+          <div id="filesError" class="files-error hidden"></div>
+        </main>
+        <aside id="filesDetails" class="files-details">
+          <div class="files-detail-icon">▤</div>
+          <div class="files-detail-name">Select an FILE</div>
+          <div class="files-detail-text">Use the arrow keys to navigate and A to open folders or select files..</div>
+        </aside>
+      </div>
+      <footer class="files-footer">
+        <div class="files-control-hints">
+          <span>↑↓ NAVEGATE</span><span>A OPEN / SELECT</span><span>B BACK</span><span>X DRIVES</span><span>Y REFRESH</span><span>SELECT BACK / CLOSE</span>
+        </div>
+        <div class="files-footer-actions">
+          <span id="filesModeLabel">EXPLORER MODE</span>
+          <button id="filesChooseBtn" class="primary-btn hidden">SELECT FILE</button>
+          <button id="filesCancelBtn" class="files-cancel-btn">CLOSE</button>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <div id="appDialogOverlay" class="overlay hidden" aria-modal="true" role="dialog" aria-labelledby="appDialogTitle">
+    <section class="app-dialog-panel">
+      <div class="app-dialog-mark">B</div>
+      <div id="appDialogEyebrow" class="app-dialog-eyebrow">BLOCKDRIVE</div>
+      <h2 id="appDialogTitle">CONFIRM</h2>
+      <p id="appDialogMessage" class="app-dialog-message"></p>
+      <p id="appDialogDetail" class="app-dialog-detail"></p>
+      <div id="appDialogActions" class="app-dialog-actions"></div>
+      <div class="app-dialog-hint">A CONFIRM · B / SELECT CANCEL · ← → CHOOSE</div>
+    </section>
+  </div>
+
+  <audio id="menuMusic" loop preload="auto"></audio>
+  <script src="renderer.js"></script>
+</body>
+</html>
